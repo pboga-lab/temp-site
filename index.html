@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServiceNow CMDB — Software Data Quality Issue Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --ink-soft: #3a3d4a;
+    --ink-muted: #6b7080;
+    --paper: #fafaf8;
+    --paper-warm: #f4f2ee;
+    --rule: #e2dfd8;
+    --accent: #c0392b;
+    --accent-soft: #f9eeec;
+    --accent-mid: #e8c4be;
+    --gold: #b8860b;
+    --gold-soft: #fdf8ec;
+    --green: #1a6b3c;
+    --green-soft: #eaf4ee;
+    --blue: #1a3a6b;
+    --blue-soft: #eaeff8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* PAGE WRAPPER */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 320px;
+    background: var(--ink);
+    margin: 0 -40px 60px;
+    padding: 64px 80px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 400px; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(192,57,43,0.15) 100%);
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 60%);
+  }
+
+  .cover-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.15;
+    max-width: 600px;
+    margin-bottom: 16px;
+  }
+
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cover-meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .cover-meta-value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(2) { animation-delay: 0.05s; }
+  .section:nth-child(3) { animation-delay: 0.10s; }
+  .section:nth-child(4) { animation-delay: 0.15s; }
+  .section:nth-child(5) { animation-delay: 0.20s; }
+  .section:nth-child(6) { animation-delay: 0.25s; }
+  .section:nth-child(7) { animation-delay: 0.30s; }
+
+  .section-number {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .section-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin: 16px 0 28px;
+  }
+
+  .section p {
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    max-width: 760px;
+  }
+
+  /* EXECUTIVE SUMMARY BOX */
+  .exec-summary {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exec-summary::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+
+  .exec-summary h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .exec-summary p {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    line-height: 1.75;
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  /* STAT CARDS */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+
+  .stat-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px 28px;
+    position: relative;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .stat-card.gold::before { background: var(--gold); }
+  .stat-card.green::before { background: var(--green); }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-card.gold .stat-value { color: var(--gold); }
+  .stat-card.green .stat-value { color: var(--green); }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stat-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+
+  .callout.red {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-mid);
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout.gold {
+    background: var(--gold-soft);
+    border: 1px solid #e8d5a0;
+    border-left: 4px solid var(--gold);
+  }
+
+  .callout.green {
+    background: var(--green-soft);
+    border: 1px solid #b8d9c5;
+    border-left: 4px solid var(--green);
+  }
+
+  .callout.blue {
+    background: var(--blue-soft);
+    border: 1px solid #b8c8e0;
+    border-left: 4px solid var(--blue);
+  }
+
+  .callout-title {
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  .callout.red .callout-title   { color: var(--accent); }
+  .callout.gold .callout-title  { color: var(--gold); }
+  .callout.green .callout-title { color: var(--green); }
+  .callout.blue .callout-title  { color: var(--blue); }
+
+  .callout p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 0;
+    max-width: 100%;
+  }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin: 24px 0;
+  }
+
+  .flow-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    width: 2px;
+    height: calc(100% - 8px);
+    background: var(--rule);
+  }
+
+  .flow-step.problem:not(:last-child)::after { background: rgba(192,57,43,0.3); }
+
+  .flow-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .flow-step.problem .flow-dot {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .flow-step.highlight .flow-dot {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  .flow-content {
+    padding: 8px 0 28px;
+    flex: 1;
+  }
+
+  .flow-content strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .flow-content span {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .flow-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .badge-problem { background: var(--accent-soft); color: var(--accent); }
+  .badge-ok { background: var(--green-soft); color: var(--green); }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+
+  thead tr {
+    background: var(--ink);
+  }
+
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--paper-warm);
+  }
+
+  tbody td {
+    padding: 14px 18px;
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+
+  tbody td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-red    { background: var(--accent-soft); color: var(--accent); }
+  .tag-green  { background: var(--green-soft);  color: var(--green); }
+  .tag-gold   { background: var(--gold-soft);   color: var(--gold); }
+  .tag-blue   { background: var(--blue-soft);   color: var(--blue); }
+
+  /* TIMELINE */
+  .timeline {
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    position: relative;
+    padding-bottom: 28px;
+  }
+
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 139px;
+    top: 24px;
+    bottom: 0;
+    width: 2px;
+    background: var(--rule);
+  }
+
+  .tl-phase {
+    text-align: right;
+    padding-top: 3px;
+  }
+
+  .tl-phase-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .tl-phase-time {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .tl-body {
+    border-left: 3px solid var(--rule);
+    padding-left: 24px;
+    position: relative;
+  }
+
+  .tl-body::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--paper);
+  }
+
+  .tl-item:nth-child(2) .tl-body::before { background: var(--gold); }
+  .tl-item:nth-child(3) .tl-body::before { background: var(--green); }
+  .tl-item:nth-child(4) .tl-body::before { background: var(--blue); }
+
+  .tl-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 48px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .footer-right {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .cover { margin: 0 0 60px; }
+  }
+
+  @media (max-width: 700px) {
+    .page { padding: 0 20px 60px; }
+    .cover { padding: 40px 30px; margin: 0 -20px 40px; }
+    .cover h1 { font-size: 28px; }
+    .stat-row { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; }
+    .tl-item::before { display: none; }
+    .tl-phase { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-label">Issue Analysis &amp; Resolution Report</div>
+    <h1>Software Data Quality Issue in ServiceNow CMDB</h1>
+    <div class="cover-sub">Duplicate software records being generated during SCCM integration — findings, root cause, and proposed resolution</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Prepared by</span>
+        <span class="cover-meta-value">Premchand Boga</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Date</span>
+        <span class="cover-meta-value">May 2026</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Priority</span>
+        <span class="cover-meta-value">High — Data Integrity</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Systems Affected</span>
+        <span class="cover-meta-value">ServiceNow CMDB &amp; SAM Pro</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="section">
+    <div class="section-number">Section 01</div>
+    <h2>Executive Summary</h2>
+    <div class="section-rule"></div>
+
+    <div class="exec-summary">
+      <h3>The Problem in Plain Terms</h3>
+      <p>
+        Every time Microsoft SCCM (our software inventory tool) sends data into ServiceNow, it reports which software is installed on which computers. During this process, ServiceNow is supposed to create one record per unique software product — for example, one record for "Microsoft .NET Host version 6.0". Instead, it is creating the same record multiple times simultaneously, resulting in hundreds of duplicate entries in our software catalog. These duplicates pollute our asset database, undermine the accuracy of our software license reporting, and if left unresolved, will continue to grow with every SCCM sync cycle.
+      </p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-value" style="color:var(--accent)">6×</div>
+        <div class="stat-label">Worst-case duplication</div>
+        <div class="stat-desc">A single software product such as ".NET Host" was found created 6 times within the same second during one sync cycle.</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-value">2,483</div>
+        <div class="stat-label">Software records in system</div>
+        <div class="stat-desc">Total software discovery model records currently in ServiceNow — a significant portion of which contain duplicates.</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Code changes required</div>
+        <div class="stat-desc">The proposed solution requires no changes to any ServiceNow built-in code, making it upgrade-safe and low-risk.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <div class="section">
+    <div class="section-number">Section 02</div>
+    <h2>Background &amp; Context</h2>
+    <div class="section-rule"></div>
+
+    <p>To understand the issue, it helps to understand how our two systems work together.</p>
+
+    <div class="callout blue">
+      <div class="callout-title">What is SCCM?</div>
+      <p>Microsoft SCCM (System Center Configuration Manager) is our endpoint management tool. It scans every company computer regularly and reports what software is installed, including the software name, version, and publisher. This data is then automatically sent to ServiceNow.</p>
+    </div>
+
+    <div class="callout blue" style="margin-top:16px;">
+      <div class="callout-title">What is ServiceNow SAM Pro?</div>
+      <p>SAM Pro (Software Asset Management Professional) is the ServiceNow module responsible for tracking our software licenses, installations, and compliance. It uses the data from SCCM to answer questions like: "How many machines have Microsoft Office installed? Do we have enough licenses?" For this to work accurately, the software catalog must be clean — one record per unique software product, no duplicates.</p>
+    </div>
+
+    <p style="margin-top:20px;">The integration between SCCM and ServiceNow runs on a regular schedule. Each sync can process thousands of software installation records across hundreds of computers. The problem occurs specifically during this high-volume processing.</p>
+  </div>
+
+  <!-- FINDINGS -->
+  <div class="section">
+    <div class="section-number">Section 03</div>
+    <h2>Detailed Findings</h2>
+    <div class="section-rule"></div>
+
+    <p>Through a thorough technical investigation, the team traced the exact sequence of events that leads to duplicate records being created. Below is what was discovered.</p>
+
+    <div class="flow">
+      <div class="flow-title">How the SCCM sync processes software data — step by step</div>
+      <div class="flow-steps">
+
+        <div class="flow-step">
+          <div class="flow-dot">1</div>
+          <div class="flow-content">
+            <strong>SCCM sends software inventory data to ServiceNow</strong>
+            <span>SCCM reports, for example, that ".NET Host 6.0 by Microsoft" is installed on 200 company computers. ServiceNow receives all 200 records simultaneously in a batch.</span>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-dot">2</div>
+          <div class="flow-content">
+            <strong>ServiceNow creates an installation record for each computer</strong>
+            <span>A record is created in the Software Install table (<em>cmdb_sam_sw_install</em>) for each of the 200 computers. This part works correctly — each machine gets its own installation entry.</span>
+          </div>
+        </div>
+
+        <div class="flow-step problem">
+          <div class="flow-dot">3</div>
+          <div class="flow-content">
+            <strong>An automatic rule tries to create the software product record <span class="flow-badge badge-problem">Problem starts here</span></strong>
+            <span>After each installation record is saved, a built-in ServiceNow rule immediately fires and attempts to create the corresponding software product entry (e.g., ".NET Host") in the software catalog. Since all 200 installation records were saved at nearly the same time, this rule fires 200 times — simultaneously — all trying to create the same software product record.</span>
+          </div>
+        </div>
+
+        <div class="flow-step problem">
+          <div class="flow-dot">4</div>
+          <div class="flow-content">
+            <strong>All 200 processes check "does this product already exist?" — simultaneously <span class="flow-badge badge-problem">Race condition</span></strong>
+            <span>Each of the 200 parallel processes checks the database: "Does a record for .NET Host 6.0 already exist?" Because they all check at the exact same moment — before any of them have created the record — all 200 get the answer "No, it does not exist." All 200 then proceed to create it.</span>
+          </div>
+        </div>
+
+        <div class="flow-step problem">
+          <div class="flow-dot">5</div>
+          <div class="flow-content">
+            <strong>Multiple identical records are inserted into the database <span class="flow-badge badge-problem">Duplicate created</span></strong>
+            <span>Since there is no mechanism to prevent this, multiple duplicate records for ".NET Host 6.0" are successfully saved to the database. The timestamps visible on these records confirm they were created within the same second — sometimes within milliseconds of each other.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-title">Why does this happen? — The "Race Condition" explained</div>
+      <p>Imagine 10 people simultaneously checking a shared list to see if "Milk" is on it. All 10 check at the same time, all see it's not there, and all add "Milk" to the list. You end up with 10 entries for Milk. This is called a race condition — when multiple processes compete to do the same thing at the same time without coordination. This is exactly what is happening in ServiceNow during SCCM sync cycles.</p>
+    </div>
+
+    <p>The investigation also confirmed the following:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Finding</th>
+          <th>Detail</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Duplicate software product records</td>
+          <td>Products like ".NET Host", ".NET Core Host", ".NET Native Framework" found with 2–6 identical entries each</td>
+          <td><span class="tag tag-red">Confirmed</span></td>
+        </tr>
+        <tr>
+          <td>All duplicates created within seconds</td>
+          <td>Timestamps on duplicates show creation within the same second, confirming simultaneous parallel processing as the cause</td>
+          <td><span class="tag tag-red">Confirmed</span></td>
+        </tr>
+        <tr>
+          <td>SAM Pro normalization is working correctly</td>
+          <td>The normalization engine that matches raw software names to the ServiceNow content library is functioning as expected — 2,483 records are correctly normalized</td>
+          <td><span class="tag tag-green">Healthy</span></td>
+        </tr>
+        <tr>
+          <td>The root cause is a missing duplicate-prevention lock</td>
+          <td>The built-in ServiceNow rule that creates software component models has no mechanism to prevent parallel threads from creating the same record simultaneously</td>
+          <td><span class="tag tag-red">Confirmed</span></td>
+        </tr>
+        <tr>
+          <td>No custom code is involved</td>
+          <td>The failing logic is within ServiceNow's out-of-the-box (OOB) code, which cannot and should not be modified</td>
+          <td><span class="tag tag-gold">Constraint</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ROOT CAUSE -->
+  <div class="section">
+    <div class="section-number">Section 04</div>
+    <h2>Root Cause Analysis</h2>
+    <div class="section-rule"></div>
+
+    <p>The root cause has been precisely identified through code-level investigation. There are two compounding issues:</p>
+
+    <div class="callout red">
+      <div class="callout-title">Root Cause 1 — No concurrency lock on software component model creation</div>
+      <p>ServiceNow's built-in rule (<em>"Create software component model"</em>) checks whether a software product record exists before creating one. However, it does not hold a lock during this check-then-create operation. When hundreds of installation records are processed in parallel, all threads pass the check simultaneously and all proceed to create — resulting in duplicates. The installation record creation logic in the same codebase correctly uses a locking mechanism (GlideLock) to prevent this, but the component model creation step does not.</p>
+    </div>
+
+    <div class="callout red" style="margin-top:16px;">
+      <div class="callout-title">Root Cause 2 — The rule fires even for records that aren't fully normalized yet</div>
+      <p>The component model creation rule fires immediately when a software discovery record is inserted, even when ServiceNow hasn't yet finished normalizing the software name against its content library. This means the rule can attempt to create product records with incomplete or null data — running unnecessarily and adding further risk of malformed or duplicate entries.</p>
+    </div>
+
+    <p style="margin-top:24px;">The combination of these two issues — no locking and premature triggering — creates a systematic and repeatable duplicate creation pattern on every SCCM sync cycle that involves high volumes of software data.</p>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="section">
+    <div class="section-number">Section 05</div>
+    <h2>Business Impact</h2>
+    <div class="section-rule"></div>
+
+    <p>While the issue is technical in nature, its consequences affect business operations and reporting directly:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Impact Area</th>
+          <th>Description</th>
+          <th>Severity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>License compliance reporting</td>
+          <td>SAM Pro calculates license consumption based on software installation records linked to product models. Duplicate models mean installations may be split across multiple records, causing inaccurate license counts and potentially false compliance or non-compliance signals.</td>
+          <td><span class="tag tag-red">High</span></td>
+        </tr>
+        <tr>
+          <td>Software catalog integrity</td>
+          <td>The software catalog (product model list) is polluted with redundant entries, making it difficult for administrators to manage, report on, or audit the software estate accurately.</td>
+          <td><span class="tag tag-red">High</span></td>
+        </tr>
+        <tr>
+          <td>Database performance</td>
+          <td>Unnecessary duplicate records consume database storage and slow down queries that run against the software model table, impacting system performance over time.</td>
+          <td><span class="tag tag-gold">Medium</span></td>
+        </tr>
+        <tr>
+          <td>Ongoing growth</td>
+          <td>The issue is self-perpetuating — every SCCM sync cycle continues to generate new duplicates. Without a fix, the problem grows larger with every synchronization run.</td>
+          <td><span class="tag tag-red">High</span></td>
+        </tr>
+        <tr>
+          <td>Manual cleanup overhead</td>
+          <td>Without an automated fix, administrators must manually identify and remove duplicate records — a time-consuming process that does not address the underlying cause.</td>
+          <td><span class="tag tag-gold">Medium</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SOLUTION -->
+  <div class="section">
+    <div class="section-number">Section 06</div>
+    <h2>Proposed Solution</h2>
+    <div class="section-rule"></div>
+
+    <p>Given that the root cause lies within ServiceNow's protected built-in code — which must not be modified to preserve system integrity and upgrade compatibility — the solution takes a different approach: <strong>intercepting the duplicate before it is written to the database</strong>, without touching any built-in logic.</p>
+
+    <div class="callout green">
+      <div class="callout-title">The Solution — A Custom Database Gatekeeper</div>
+      <p>A custom Business Rule (an automated check) is placed directly on the Software Component Model table. Every time any process — including ServiceNow's own built-in rules — attempts to insert a new software product record, this gatekeeper runs first. It checks whether an identical record already exists. If one does, it silently blocks the duplicate from being saved. If not, it allows the record through. This operates transparently and requires no changes to any existing configuration or built-in code.</p>
+    </div>
+
+    <p style="margin-top: 24px;">To close the race condition entirely, the gatekeeper uses a <strong>mutex lock</strong> — a coordination mechanism that ensures only one process at a time can perform the check-and-insert operation for any given software product. This is analogous to a queue: instead of 200 people simultaneously checking the same list, they form a line. The first person checks, adds the item if missing, and steps aside. Everyone else then checks — finds the item already there — and moves on without adding a duplicate.</p>
+
+    <div class="flow">
+      <div class="flow-title">How the gatekeeper solution works</div>
+      <div class="flow-steps">
+
+        <div class="flow-step">
+          <div class="flow-dot">1</div>
+          <div class="flow-content">
+            <strong>200 parallel processes attempt to create ".NET Host 6.0"</strong>
+            <span>Exactly as before — SCCM sends data, installation records are created, and the built-in rule fires 200 times simultaneously.</span>
+          </div>
+        </div>
+
+        <div class="flow-step highlight">
+          <div class="flow-dot">2</div>
+          <div class="flow-content">
+            <strong>Each process hits the gatekeeper and acquires a queue token</strong>
+            <span>The gatekeeper (our custom Business Rule) intercepts every insert attempt. Each process must acquire a unique token for ".NET Host 6.0" before it can proceed. Only one process holds the token at a time — all others wait their turn.</span>
+          </div>
+        </div>
+
+        <div class="flow-step highlight">
+          <div class="flow-dot">3</div>
+          <div class="flow-content">
+            <strong>First process: checks, finds nothing, creates the record, releases token</strong>
+            <span>The first process checks: "Does .NET Host 6.0 exist?" No. It creates the record and releases the token.</span>
+          </div>
+        </div>
+
+        <div class="flow-step highlight">
+          <div class="flow-dot">4</div>
+          <div class="flow-content">
+            <strong>All subsequent processes: check, find the record, abort silently</strong>
+            <span>Each of the remaining 199 processes acquires the token in turn, checks: "Does .NET Host 6.0 exist?" Yes. It aborts its insert and releases the token. No duplicates are created.</span>
+          </div>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-dot">✓</div>
+          <div class="flow-content">
+            <strong>Result: exactly one record exists for ".NET Host 6.0"</strong>
+            <span>Regardless of how many parallel processes tried to create the same record, only one is saved to the database. The software catalog remains clean.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p>In addition to the gatekeeper, a one-time data cleanup script will be run to remove existing duplicate records and consolidate any split data back to the canonical (original) record.</p>
+  </div>
+
+  <!-- WHY THIS SOLUTION -->
+  <div class="section">
+    <div class="section-number">Section 07</div>
+    <h2>Why This Solution is the Right Approach</h2>
+    <div class="section-rule"></div>
+
+    <p>Several alternative approaches were considered and evaluated. The following table summarises why the chosen approach is superior:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Approach Considered</th>
+          <th>Why Not Chosen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Modify ServiceNow built-in code to add a lock</td>
+          <td>ServiceNow's built-in (OOB) scripts are protected and should not be modified. Doing so risks breaking the system during future ServiceNow upgrades, as changes would be overwritten or cause conflicts.</td>
+        </tr>
+        <tr>
+          <td>Reduce SCCM sync parallelism</td>
+          <td>Reducing how many records are processed simultaneously would slow down the integration significantly, increasing sync time and delaying inventory data availability across the business.</td>
+        </tr>
+        <tr>
+          <td>Run a periodic cleanup job after duplicates are created</td>
+          <td>This is reactive — it allows duplicates to exist and grow between cleanup runs, meaning the data quality problem persists between cycles. It also creates unnecessary database churn.</td>
+        </tr>
+        <tr>
+          <td>Custom gatekeeper Business Rule (chosen solution)</td>
+          <td>Proactive, not reactive. Prevents duplicates from ever being written. Requires no built-in code changes. Upgrade-safe. Low implementation risk. Operates transparently within ServiceNow's standard automation framework.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout green" style="margin-top: 8px;">
+      <div class="callout-title">Key Advantages of the Chosen Solution</div>
+      <p><strong>Upgrade-safe:</strong> The custom rule is entirely separate from ServiceNow's built-in code. Future ServiceNow upgrades will not affect it. &nbsp;|&nbsp; <strong>Transparent:</strong> No changes to existing workflows, user interfaces, or integrations. Everything continues to operate as normal — duplicates are simply prevented silently. &nbsp;|&nbsp; <strong>Targeted:</strong> The rule applies only to Software Component Model records, with no risk of inadvertently affecting hardware models, CI records, or any other data. &nbsp;|&nbsp; <strong>Permanent fix:</strong> Unlike a cleanup script, this prevents new duplicates from being created indefinitely.</p>
+    </div>
+  </div>
+
+  <!-- IMPLEMENTATION PLAN -->
+  <div class="section">
+    <div class="section-number">Section 08</div>
+    <h2>Implementation Plan</h2>
+    <div class="section-rule"></div>
+
+    <p>The fix will be implemented in a controlled, low-risk manner following standard change management practices.</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-phase">
+          <div class="tl-phase-label">Phase 1</div>
+          <div class="tl-phase-time">Week 1</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Sub-production deployment &amp; testing</div>
+          <div class="tl-desc">The custom Business Rule is deployed to the development/test ServiceNow instance. A simulated high-volume SCCM sync is run to confirm duplicates are prevented. Existing functionality is regression-tested to confirm no unintended side effects.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-phase">
+          <div class="tl-phase-label">Phase 2</div>
+          <div class="tl-phase-time">Week 2</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Data cleanup on sub-production</div>
+          <div class="tl-desc">The one-time cleanup script is run against the test environment to validate its logic — identifying duplicate records, consolidating data to the canonical record, and confirming no data loss occurs.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-phase">
+          <div class="tl-phase-label">Phase 3</div>
+          <div class="tl-phase-time">Week 3</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Production deployment — Business Rule</div>
+          <div class="tl-desc">Following successful testing and change approval, the Business Rule is deployed to production. From this point forward, no new duplicates will be created during SCCM sync cycles.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-phase">
+          <div class="tl-phase-label">Phase 4</div>
+          <div class="tl-phase-time">Week 3–4</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Production data cleanup</div>
+          <div class="tl-desc">The cleanup script is run against production to remove existing duplicate records. License and installation data is verified post-cleanup to confirm SAM Pro reporting accuracy has improved. A monitoring period follows to confirm the fix is holding.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RISKS -->
+  <div class="section">
+    <div class="section-number">Section 09</div>
+    <h2>Risks &amp; Mitigations</h2>
+    <div class="section-rule"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Risk</th>
+          <th>Likelihood</th>
+          <th>Mitigation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cleanup script accidentally removes a legitimate record</td>
+          <td><span class="tag tag-gold">Low</span></td>
+          <td>Script is run in read-only audit mode first to list all records it would affect. Human review required before deletion phase is enabled. Sub-production run precedes production.</td>
+        </tr>
+        <tr>
+          <td>Business Rule blocks a legitimate insert in an edge case</td>
+          <td><span class="tag tag-gold">Low</span></td>
+          <td>The duplicate check matches on the exact same fields that the built-in rule uses for deduplication — so any record the BR would block is one the built-in rule itself would consider a duplicate. Full regression testing in sub-production mitigates this.</td>
+        </tr>
+        <tr>
+          <td>Future ServiceNow upgrade affects the fix</td>
+          <td><span class="tag tag-green">Very Low</span></td>
+          <td>The Business Rule is custom-built and completely separate from any ServiceNow built-in object. Upgrades do not overwrite custom Business Rules.</td>
+        </tr>
+        <tr>
+          <td>SAM Pro reporting affected during cleanup window</td>
+          <td><span class="tag tag-gold">Low</span></td>
+          <td>Cleanup to be scheduled during a low-usage window. Reports can be temporarily suppressed or flagged as "under maintenance" during the cleanup run.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RECOMMENDATION -->
+  <div class="section">
+    <div class="section-number">Section 10</div>
+    <h2>Recommendation &amp; Next Steps</h2>
+    <div class="section-rule"></div>
+
+    <div class="exec-summary">
+      <h3>Recommendation</h3>
+      <p>
+        The team recommends proceeding with the proposed custom Business Rule solution. It is the most targeted, upgrade-safe, and permanent resolution to the duplicate software model problem. It requires no changes to ServiceNow's built-in functionality, carries low implementation risk, and can be fully tested in a sub-production environment before any production impact. The solution addresses both the immediate symptom (existing duplicates, via the cleanup script) and the underlying cause (race condition during parallel processing, via the gatekeeper Business Rule).
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">ServiceNow CMDB &amp; SAM Pro — Software Data Quality Issue Report &nbsp;|&nbsp; May 2026 &nbsp;|&nbsp; Confidential — Internal Use Only</div>
+    <div class="footer-right">Integration Team</div>
+  </div>
+
+</div>
+</body>
+</html>
